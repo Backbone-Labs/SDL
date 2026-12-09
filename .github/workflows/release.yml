@@ -11,7 +11,7 @@ on:
 jobs:
 
   src:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       project: ${{ steps.releaser.outputs.project }}
       version: ${{ steps.releaser.outputs.version }}
@@ -24,11 +24,11 @@ jobs:
         with:
           python-version: '3.11'
       - name: 'Fetch build-release.py'
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
         with:
           sparse-checkout: 'build-scripts/build-release.py'
       - name: 'Set up SDL sources'
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
         with:
           path: 'SDL'
           fetch-depth: 0
@@ -58,7 +58,7 @@ jobs:
 
   linux-verify:
     needs: [src]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: 'Download source archives'
         uses: actions/download-artifact@v4
@@ -101,7 +101,7 @@ jobs:
 
   dmg:
     needs: [src]
-    runs-on: macos-latest
+    runs-on: blacksmith-6vcpu-macos-26
     outputs:
       dmg: ${{ steps.releaser.outputs.dmg }}
     steps:
@@ -142,7 +142,7 @@ jobs:
 
   dmg-verify:
     needs: [dmg, src]
-    runs-on: macos-latest
+    runs-on: blacksmith-6vcpu-macos-26
     steps:
       - name: 'Download source archives'
         uses: actions/download-artifact@v4
@@ -256,7 +256,7 @@ jobs:
 
   msvc:
     needs: [src]
-    runs-on: windows-2019
+    runs-on: blacksmith-4vcpu-windows-2025
     outputs:
       VC-x86: ${{ steps.releaser.outputs.VC-x86 }}
       VC-x64: ${{ steps.releaser.outputs.VC-x64 }}
@@ -300,7 +300,7 @@ jobs:
 
   msvc-verify:
     needs: [msvc, src]
-    runs-on: windows-latest
+    runs-on: blacksmith-4vcpu-windows-2025
     steps:
       - name: 'Fetch .github/actions/setup-ninja/action.yml'
         uses: actions/checkout@v4
@@ -417,7 +417,7 @@ jobs:
 
   mingw:
     needs: [src]
-    runs-on: ubuntu-24.04  # FIXME: current ubuntu-latest ships an outdated mingw, replace with ubuntu-latest once 24.04 becomes the new default
+    runs-on: blacksmith-4vcpu-ubuntu-2404  # FIXME: current ubuntu-latest ships an outdated mingw, replace with ubuntu-latest once 24.04 becomes the new default
     outputs:
       mingw-devel-tar-gz: ${{ steps.releaser.outputs.mingw-devel-tar-gz }}
       mingw-devel-tar-xz: ${{ steps.releaser.outputs.mingw-devel-tar-xz }}
@@ -427,7 +427,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: 'Fetch build-release.py'
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
         with:
           sparse-checkout: 'build-scripts/build-release.py'
       - name: 'Install Mingw toolchain'
@@ -462,7 +462,7 @@ jobs:
 
   mingw-verify:
     needs: [mingw, src]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: 'Install Mingw toolchain'
         run: |
@@ -519,7 +519,7 @@ jobs:
 
   android:
     needs: [src]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       android-aar: ${{ steps.releaser.outputs.android-aar }}
     steps:
@@ -528,7 +528,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: 'Fetch build-release.py'
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
         with:
           sparse-checkout: 'build-scripts/build-release.py'
       - name: 'Setup Android NDK'
@@ -576,7 +576,7 @@ jobs:
 
   android-verify:
     needs: [android, src]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: 'Set up Python'
         uses: actions/setup-python@v5

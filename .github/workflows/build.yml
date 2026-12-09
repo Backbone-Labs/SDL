@@ -9,7 +9,7 @@ concurrency:
 jobs:
   controller:
     name: 'Create test plan'
-    runs-on: 'ubuntu-latest'
+    runs-on: 'blacksmith-4vcpu-ubuntu-2604'
     outputs:
       platforms-level1: ${{ steps.plan.outputs.platforms-level1 }}
       platforms-others: ${{ steps.plan.outputs.platforms-others }}
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@main
         with:
           python-version: 3.x
-      - uses: actions/checkout@main
+      - uses: useblacksmith/checkout@v1
         with:
           sparse-checkout: '.github/workflows/create-test-plan.py'
       - name: 'Create plan'
